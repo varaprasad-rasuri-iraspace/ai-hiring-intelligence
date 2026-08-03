@@ -1,0 +1,33 @@
+{
+  "name": "ai-hiring-intelligence-frontend",
+  "version": "0.1.0",
+  "description": "Frontend for AI Hiring Intelligence System",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test:smoke": "playwright test tests/notifications.smoke.spec.ts"
+  },
+  "dependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@vercel/analytics": "^2.0.1",
+    "autoprefixer": "^10.4.17",
+    "clsx": "^2.1.0",
+    "lucide-react": "^0.323.0",
+    "next": "15.5.16",
+    "postcss": "8.5.10",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.3.3"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}

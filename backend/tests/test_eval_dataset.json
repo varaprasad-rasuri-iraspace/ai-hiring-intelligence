@@ -1,0 +1,102 @@
+[
+  {
+    "test_id": "jd_analysis_001",
+    "agent": "JDUnderstandingAgent",
+    "description": "Standard software engineer job description",
+    "input": {
+      "job_description": "We are looking for a Senior Python Developer with 5+ years of experience. Must have expertise in FastAPI, PostgreSQL, and cloud deployment (AWS/GCP). Strong understanding of microservices architecture and CI/CD pipelines required. Experience with machine learning is a plus. Remote position with flexible hours."
+    },
+    "expected": {
+      "role": "Senior Python Developer",
+      "required_skills": ["Python", "FastAPI", "PostgreSQL", "Cloud", "AWS", "GCP", "Microservices", "CI/CD"],
+      "optional_skills": ["Machine Learning"],
+      "experience_level": "Senior",
+      "seniority": "Senior",
+      "domain": "Software Development"
+    },
+    "created_at": "2026-05-14"
+  },
+  {
+    "test_id": "jd_analysis_002",
+    "agent": "JDUnderstandingAgent",
+    "description": "Frontend developer job description",
+    "input": {
+      "job_description": "Junior Frontend Developer needed. Requirements: 2 years React, TypeScript, HTML/CSS. Bootstrap experience preferred. Must have good communication skills. Startup environment, competitive salary."
+    },
+    "expected": {
+      "role": "Junior Frontend Developer",
+      "required_skills": ["React", "TypeScript", "HTML", "CSS", "JavaScript"],
+      "optional_skills": ["Bootstrap"],
+      "experience_level": "Junior",
+      "seniority": "Junior",
+      "domain": "Frontend Development"
+    },
+    "created_at": "2026-05-14"
+  },
+  {
+    "test_id": "resume_parse_001",
+    "agent": "ResumeParsingAgent",
+    "description": "Standard resume with clear contact info",
+    "input": {
+      "resume_text": "John Smith\njohn.smith@email.com\n+1-555-0123\n\nEXPERIENCE\nSenior Software Engineer at Tech Corp (2020-2024)\n- Led development of microservices architecture\n- Managed team of 5 engineers\n- Improved system performance by 40%\n\nSkills: Python, FastAPI, AWS, Docker, PostgreSQL\n\nEDUCATION\nBS Computer Science, MIT, 2019"
+    },
+    "expected": {
+      "name": "John Smith",
+      "email": "john.smith@email.com",
+      "phone": "+1-555-0123",
+      "skills": ["Python", "FastAPI", "AWS", "Docker", "PostgreSQL"],
+      "years_experience": 5,
+      "education": "BS Computer Science"
+    },
+    "created_at": "2026-05-14"
+  },
+  {
+    "test_id": "skills_match_001",
+    "agent": "SkillsMatchAgent",
+    "description": "Full skills match",
+    "input": {
+      "candidate_skills": ["Python", "FastAPI", "PostgreSQL", "AWS", "Docker"],
+      "required_skills": ["Python", "FastAPI", "PostgreSQL", "AWS"],
+      "optional_skills": ["Docker", "Kubernetes"]
+    },
+    "expected": {
+      "match_percentage": 100,
+      "matched_skills": ["Python", "FastAPI", "PostgreSQL", "AWS", "Docker"],
+      "missing_skills": []
+    },
+    "created_at": "2026-05-14"
+  },
+  {
+    "test_id": "skills_match_002",
+    "agent": "SkillsMatchAgent",
+    "description": "Partial skills match",
+    "input": {
+      "candidate_skills": ["Python", "JavaScript", "React"],
+      "required_skills": ["Python", "FastAPI", "PostgreSQL"],
+      "optional_skills": ["Docker"]
+    },
+    "expected": {
+      "match_percentage": 33,
+      "matched_skills": ["Python"],
+      "missing_skills": ["FastAPI", "PostgreSQL"]
+    },
+    "created_at": "2026-05-14"
+  },
+  {
+    "test_id": "risk_analysis_001",
+    "agent": "RiskAnalysisAgent",
+    "description": "Career history with gaps",
+    "input": {
+      "experience_details": [
+        {"company": "Company A", "duration": "3 years", "reason": "left for better opportunity"},
+        {"company": "Gap", "duration": "2 years", "reason": "travel and personal"},
+        {"company": "Company B", "duration": "1 year", "reason": "company closed"}
+      ]
+    },
+    "expected": {
+      "risks": ["career_gap"],
+      "risk_score": 30
+    },
+    "created_at": "2026-05-14"
+  }
+]
